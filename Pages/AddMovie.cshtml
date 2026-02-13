@@ -1,0 +1,83 @@
+@page
+@model AddMovieModel
+@{
+    ViewData["Title"] = "Add Movie";
+}
+
+<div class="container">
+    <h1>Add Movie to Collection</h1>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <a asp-page="/ViewMovies" class="alert-link">View all movies</a>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <form method="post" class="mt-4">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Movie.Title" class="form-label"></label>
+            <input asp-for="Movie.Title" class="form-control" />
+            <span asp-validation-for="Movie.Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Movie.Year" class="form-label"></label>
+            <input asp-for="Movie.Year" class="form-control" type="number" />
+            <span asp-validation-for="Movie.Year" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Movie.Director" class="form-label"></label>
+            <input asp-for="Movie.Director" class="form-control" />
+            <span asp-validation-for="Movie.Director" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Movie.RatingId" class="form-label">Rating</label>
+            <select asp-for="Movie.RatingId" asp-items="Model.RatingSelectList" class="form-select">
+                <option value="">-- Select Rating --</option>
+            </select>
+            <span asp-validation-for="Movie.RatingId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Edited</label>
+            <div class="form-check">
+                <input asp-for="Movie.Edited" class="form-check-input" type="radio" value="true" id="editedYes" />
+                <label class="form-check-label" for="editedYes">
+                    Yes
+                </label>
+            </div>
+            <div class="form-check">
+                <input asp-for="Movie.Edited" class="form-check-input" type="radio" value="false" id="editedNo" checked />
+                <label class="form-check-label" for="editedNo">
+                    No
+                </label>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Movie.LentTo" class="form-label"></label>
+            <input asp-for="Movie.LentTo" class="form-control" />
+            <span asp-validation-for="Movie.LentTo" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Movie.Notes" class="form-label"></label>
+            <input asp-for="Movie.Notes" class="form-control" maxlength="25" />
+            <span asp-validation-for="Movie.Notes" class="text-danger"></span>
+            <small class="form-text text-muted">Maximum 25 characters</small>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Add Movie</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
