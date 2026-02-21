@@ -1,0 +1,148 @@
+@* VIEW: Form for editing an existing movie *@
+@page "{id:int?}"
+@model EditMovieModel
+@{
+    ViewData["Title"] = "Edit Movie";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            @* Card container for the edit form *@
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-warning text-dark">
+                    <h1 class="mb-0"><i class="bi bi-pencil-square me-2"></i>Edit Movie</h1>
+                </div>
+                <div class="card-body p-4">
+                    <form method="post">
+                        @* Hidden field to maintain MovieId during POST *@
+                        <input type="hidden" asp-for="Movie.MovieId" />
+
+                        <div class="row">
+                            @* Left column - Movie details *@
+                            <div class="col-md-6">
+                                @* Title input field *@
+                                <div class="mb-3">
+                                    <label asp-for="Movie.Title" class="form-label fw-bold">
+                                        <i class="bi bi-film me-1"></i>Title <span class="text-danger">*</span>
+                                    </label>
+                                    <input asp-for="Movie.Title" class="form-control form-control-lg" />
+                                    <span asp-validation-for="Movie.Title" class="text-danger"></span>
+                                </div>
+
+                                @* Year input field *@
+                                <div class="mb-3">
+                                    <label asp-for="Movie.Year" class="form-label fw-bold">
+                                        <i class="bi bi-calendar me-1"></i>Year <span class="text-danger">*</span>
+                                    </label>
+                                    <input asp-for="Movie.Year" class="form-control form-control-lg" type="number" />
+                                    <span asp-validation-for="Movie.Year" class="text-danger"></span>
+                                    <div class="form-text">Must be 1888 or later</div>
+                                </div>
+
+                                @* Director input field *@
+                                <div class="mb-3">
+                                    <label asp-for="Movie.Director" class="form-label fw-bold">
+                                        <i class="bi bi-person me-1"></i>Director <span class="text-danger">*</span>
+                                    </label>
+                                    <input asp-for="Movie.Director" class="form-control form-control-lg" />
+                                    <span asp-validation-for="Movie.Director" class="text-danger"></span>
+                                </div>
+
+                                @* Rating dropdown *@
+                                <div class="mb-3">
+                                    <label asp-for="Movie.RatingId" class="form-label fw-bold">
+                                        <i class="bi bi-star me-1"></i>Rating <span class="text-danger">*</span>
+                                    </label>
+                                    <select asp-for="Movie.RatingId" class="form-select form-select-lg" asp-items="Model.RatingOptions">
+                                        <option value="">-- Select Rating --</option>
+                                    </select>
+                                    <span asp-validation-for="Movie.RatingId" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            @* Right column - Additional options *@
+                            <div class="col-md-6">
+                                @* Edited status toggle switch *@
+                                <div class="mb-4">
+                                    <label class="form-label fw-bold">
+                                        <i class="bi bi-scissors me-1"></i>Edited <span class="text-danger">*</span>
+                                    </label>
+                                    <div class="card bg-light">
+                                        <div class="card-body">
+                                            <div class="form-check form-switch">
+                                                <input asp-for="Movie.Edited" class="form-check-input" type="checkbox" role="switch" id="editedSwitch" />
+                                                <label class="form-check-label" for="editedSwitch">
+                                                    <span class="edited-label">
+                                                        <i class="bi bi-check-circle text-success"></i> This movie has been edited
+                                                    </span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span asp-validation-for="Movie.Edited" class="text-danger"></span>
+                                </div>
+
+                                @* Copied to Plex toggle switch *@
+                                <div class="mb-4">
+                                    <label class="form-label fw-bold">
+                                        <i class="bi bi-collection me-1"></i>Copied to Plex <span class="text-danger">*</span>
+                                    </label>
+                                    <div class="card bg-light">
+                                        <div class="card-body">
+                                            <div class="form-check form-switch">
+                                                <input asp-for="Movie.CopiedToPlex" class="form-check-input" type="checkbox" role="switch" id="plexSwitch" />
+                                                <label class="form-check-label" for="plexSwitch">
+                                                    <span class="plex-label">
+                                                        <i class="bi bi-check-circle text-success"></i> Available on Plex
+                                                    </span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span asp-validation-for="Movie.CopiedToPlex" class="text-danger"></span>
+                                </div>
+
+                                @* Lent To input field (optional) *@
+                                <div class="mb-3">
+                                    <label asp-for="Movie.LentTo" class="form-label fw-bold">
+                                        <i class="bi bi-people me-1"></i>Lent To (Optional)
+                                    </label>
+                                    <input asp-for="Movie.LentTo" class="form-control" placeholder="Who borrowed this movie?" />
+                                    <span asp-validation-for="Movie.LentTo" class="text-danger"></span>
+                                </div>
+
+                                @* Notes textarea (optional) *@
+                                <div class="mb-3">
+                                    <label asp-for="Movie.Notes" class="form-label fw-bold">
+                                        <i class="bi bi-journal-text me-1"></i>Notes (Optional)
+                                    </label>
+                                    <textarea asp-for="Movie.Notes" class="form-control" rows="3" maxlength="25" placeholder="Quick notes (max 25 chars)"></textarea>
+                                    <span asp-validation-for="Movie.Notes" class="text-danger"></span>
+                                    <div class="form-text">Maximum 25 characters</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        @* Form action buttons *@
+                        <div class="d-flex justify-content-between">
+                            <a asp-page="/ViewMovies" class="btn btn-secondary btn-lg">
+                                <i class="bi bi-arrow-left me-2"></i>Cancel
+                            </a>
+                            <button type="submit" class="btn btn-warning btn-lg text-dark">
+                                <i class="bi bi-save me-2"></i>Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* Include client-side validation scripts *@
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
