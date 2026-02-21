@@ -1,82 +1,53 @@
-@* LAYOUT: Main layout template for all pages *@
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Joel Hilton Film Collection</title>
-
-    @* CSS stylesheets *@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
-<body class="d-flex flex-column min-vh-100">
-    @* Header with navigation bar *@
+<body>
     <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container">
-                @* Brand/Logo *@
-                <a class="navbar-brand fw-bold" asp-page="/Index">
-                    <i class="bi bi-film me-2"></i>Joel Hilton Film Collection
-                </a>
-
-                @* Mobile menu toggle button *@
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav"
+                <a class="navbar-brand" asp-page="/Index">Joel Hilton Film Collection</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-
-                @* Navigation links *@
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav ms-auto">
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link" asp-page="/Index"><i class="bi bi-house-door me-1"></i>Home</a>
+                            <a class="nav-link text-dark" asp-page="/Index">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-page="/GetToKnowJoel"><i class="bi bi-person me-1"></i>About Joel</a>
+                            <a class="nav-link text-dark" asp-page="/GetToKnowJoel">Get to Know Joel</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-page="/ViewMovies"><i class="bi bi-collection-play me-1"></i>View Movies</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-page="/AddMovie"><i class="bi bi-plus-circle me-1"></i>Add Movie</a>
+                            <a class="nav-link text-dark" asp-page="/AddMovie">Add Movie</a>
                         </li>
                     </ul>
                 </div>
             </div>
         </nav>
     </header>
-
-    @* Main content area - where page content is rendered *@
-    <div class="container flex-grow-1">
-        <main role="main" class="py-4">
+    <div class="container">
+        <main role="main" class="pb-3">
             @RenderBody()
         </main>
     </div>
 
-    @* Footer *@
-    <footer class="bg-dark text-white py-4 mt-auto">
+    <footer class="border-top footer text-muted">
         <div class="container">
-            <div class="row">
-                <div class="col-md-6">
-                    <h5><i class="bi bi-film me-2"></i>Joel Hilton Film Collection</h5>
-                    <p class="mb-0 text-white-50">Your personal movie collection manager</p>
-                </div>
-                <div class="col-md-6 text-md-end">
-                    <p class="mb-0">&copy; 2025 - Luke Farley</p>
-                    <p class="mb-0 text-white-50">IS 413 - Mission 7</p>
-                </div>
-            </div>
+            &copy; 2025 - Luke Farley
         </div>
     </footer>
 
-    @* JavaScript libraries *@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
 
-    @* Render additional scripts from individual pages *@
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
