@@ -1,3 +1,4 @@
+@* VIEW: Displays all movies in the collection with edit/delete actions *@
 @page
 @model ViewMoviesModel
 @{
@@ -5,50 +6,140 @@
 }
 
 <div class="container">
-    <h1>Movie Collection</h1>
+    @* Page header with title and add button *@
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="display-5 fw-bold text-primary">
+                <i class="bi bi-collection-play"></i> Movie Collection
+            </h1>
+            @* Display total movie count if collection is not empty *@
+            @if (Model.Movies.Count > 0)
+            {
+                <p class="text-muted mb-0">
+                    <i class="bi bi-film"></i> Total Movies: <span class="badge bg-primary">@Model.Movies.Count</span>
+                </p>
+            }
+        </div>
+        <a asp-page="/AddMovie" class="btn btn-success btn-lg">
+            <i class="bi bi-plus-circle me-2"></i>Add New Movie
+        </a>
+    </div>
 
+    @* Empty state message when no movies exist *@
     @if (Model.Movies.Count == 0)
     {
-        <div class="alert alert-info mt-4">
-            No movies in the collection yet. <a asp-page="/AddMovie">Add your first movie!</a>
+        <div class="alert alert-info d-flex align-items-center shadow-sm" role="alert">
+            <i class="bi bi-info-circle-fill fs-4 me-3"></i>
+            <div>
+                <h4 class="alert-heading">No movies yet!</h4>
+                <p class="mb-0">No movies in the collection yet. <a asp-page="/AddMovie" class="alert-link fw-bold">Add your first movie!</a></p>
+            </div>
         </div>
     }
     else
     {
-        <p class="mt-3">Total Movies: @Model.Movies.Count</p>
-        
-        <div class="table-responsive mt-4">
-            <table class="table table-striped table-hover">
-                <thead class="table-dark">
-                    <tr>
-                        <th>Title</th>
-                        <th>Year</th>
-                        <th>Director</th>
-                        <th>Rating</th>
-                        <th>Edited</th>
-                        <th>Lent To</th>
-                        <th>Notes</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var movie in Model.Movies)
-                    {
-                        <tr>
-                            <td>@movie.Title</td>
-                            <td>@movie.Year</td>
-                            <td>@movie.Director</td>
-                            <td>@movie.Rating?.Name</td>
-                            <td>@(movie.Edited ? "Yes" : "No")</td>
-                            <td>@(string.IsNullOrEmpty(movie.LentTo) ? "-" : movie.LentTo)</td>
-                            <td>@(string.IsNullOrEmpty(movie.Notes) ? "-" : movie.Notes)</td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
+        @* Movie collection table *@
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped align-middle mb-0">
+                        @* Table header with column titles *@
+                        <thead class="table-dark">
+                            <tr>
+                                <th scope="col"><i class="bi bi-film me-1"></i>Title</th>
+                                <th scope="col"><i class="bi bi-calendar me-1"></i>Year</th>
+                                <th scope="col"><i class="bi bi-person me-1"></i>Director</th>
+                                <th scope="col"><i class="bi bi-star me-1"></i>Rating</th>
+                                <th scope="col"><i class="bi bi-scissors me-1"></i>Edited</th>
+                                <th scope="col"><i class="bi bi-collection me-1"></i>Plex</th>
+                                <th scope="col"><i class="bi bi-people me-1"></i>Lent To</th>
+                                <th scope="col"><i class="bi bi-journal-text me-1"></i>Notes</th>
+                                <th scope="col" class="text-center"><i class="bi bi-gear me-1"></i>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @* Loop through each movie and display data *@
+                            @foreach (var movie in Model.Movies)
+                            {
+                                <tr>
+                                    <td class="fw-bold">@movie.Title</td>
+                                    <td>@movie.Year</td>
+                                    <td>@movie.Director</td>
+                                    <td>
+                                        <span class="badge bg-secondary">@movie.Rating?.Name</span>
+                                    </td>
+                                    <td>
+                                        @* Display Yes/No badge for edited status *@
+                                        @if (movie.Edited)
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                <i class="bi bi-check-circle"></i> Yes
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                <i class="bi bi-x-circle"></i> No
+                                            </span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @* Display Yes/No badge for Plex status *@
+                                        @if (movie.CopiedToPlex)
+                                        {
+                                            <span class="badge bg-success">
+                                                <i class="bi bi-check-circle"></i> Yes
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                <i class="bi bi-x-circle"></i> No
+                                            </span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @* Display lent to information or dash if empty *@
+                                        @if (!string.IsNullOrEmpty(movie.LentTo))
+                                        {
+                                            <span class="badge bg-info text-dark">@movie.LentTo</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">-</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @* Display notes or dash if empty *@
+                                        @if (!string.IsNullOrEmpty(movie.Notes))
+                                        {
+                                            <small class="text-muted">@movie.Notes</small>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">-</span>
+                                        }
+                                    </td>
+                                    <td class="text-center">
+                                        @* Edit and Delete action buttons *@
+                                        <div class="btn-group" role="group">
+                                            <a asp-page="/EditMovie" asp-route-id="@movie.MovieId" class="btn btn-sm btn-warning" title="Edit">
+                                                <i class="bi bi-pencil-square"></i>
+                                            </a>
+                                            @* Delete form with confirmation dialog *@
+                                            <form method="post" asp-page-handler="Delete" asp-route-id="@movie.MovieId" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete @movie.Title?');">
+                                                <button type="submit" class="btn btn-sm btn-danger" title="Delete">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     }
-
-    <div class="mt-4">
-        <a asp-page="/AddMovie" class="btn btn-primary">Add New Movie</a>
-    </div>
 </div>

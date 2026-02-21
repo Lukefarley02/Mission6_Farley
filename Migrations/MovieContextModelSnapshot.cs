@@ -22,6 +22,9 @@ namespace Mission6_Farley.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("CopiedToPlex")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("Director")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -59,6 +62,7 @@ namespace Mission6_Farley.Migrations
                         new
                         {
                             MovieId = 1,
+                            CopiedToPlex = true,
                             Director = "Frank Darabont",
                             Edited = false,
                             Notes = "Classic prison drama",
@@ -69,6 +73,7 @@ namespace Mission6_Farley.Migrations
                         new
                         {
                             MovieId = 2,
+                            CopiedToPlex = true,
                             Director = "Peter Jackson",
                             Edited = false,
                             Notes = "Epic fantasy conclusion",
@@ -79,6 +84,7 @@ namespace Mission6_Farley.Migrations
                         new
                         {
                             MovieId = 3,
+                            CopiedToPlex = true,
                             Director = "Christopher Nolan",
                             Edited = false,
                             Notes = "Mind-bending thriller",

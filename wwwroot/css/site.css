@@ -1,26 +1,33 @@
+/* Base font size settings */
 html {
   font-size: 14px;
 }
 
+/* Increase font size on larger screens */
 @media (min-width: 768px) {
   html {
     font-size: 16px;
   }
 }
 
+/* Focus styles for accessibility */
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
   box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
+/* Ensure full height layout */
 html {
   position: relative;
   min-height: 100%;
 }
 
+/* Body styling with subtle background */
 body {
   margin-bottom: 60px;
+  background-color: #f8f9fa;
 }
 
+/* Form placeholder styling */
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
   color: var(--bs-secondary-color);
   text-align: end;
@@ -28,4 +35,102 @@ body {
 
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
+}
+
+/* Hero section with gradient background */
+.hero-section {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.hero-section h1 {
+  color: white;
+}
+
+.hero-section .text-muted {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Card hover effects for interactivity */
+.card {
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Table styling improvements */
+.table thead th {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+/* Table row hover effect */
+.table tbody tr {
+  transition: all 0.2s ease;
+}
+
+.table tbody tr:hover {
+  transform: scale(1.01);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Button styling with hover effects */
+.btn {
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Badge styling */
+.badge {
+  font-weight: 500;
+  padding: 0.4em 0.8em;
+}
+
+/* Navigation active state */
+.navbar-nav .nav-link.active {
+  font-weight: 600;
+  color: #fff !important;
+}
+
+/* Form control focus styling with brand color */
+.form-control:focus,
+.form-select:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+/* Gradient background utility class */
+.bg-gradient-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Feature icon styling for home page */
+.feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+
+/* Alert improvements - remove borders and add border radius */
+.alert {
+  border: none;
+  border-radius: 0.5rem;
+}
+
+/* Footer styling with shadow */
+footer {
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
 }
